@@ -1,15 +1,31 @@
 <?php
-require_once __DIR__ . '/functions.php';
-$pageTitle = $pageTitle ?? APP_NAME;
-$flash = get_flash();
+$ogTitle = $ogTitle ?? ($pageTitle ?? 'FIGHT CLUB — клуб единоборств');
+$ogDescription = $ogDescription ?? ($pageDescription ?? 'Бокс, ММА, кикбоксинг, муай-тай. Онлайн-запись на пробное занятие за 30 секунд.');
+$ogImage = $ogImage ?? (BASE_URL . '/assets/img/og-default.jpg');
+$ogUrl = $ogUrl ?? (BASE_URL . ($_SERVER['REQUEST_URI'] ?? '/'));
+$ogType = $ogType ?? 'website';
 ?>
-<!doctype html>
-<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><?= e($pageTitle) ?> | <?= APP_NAME ?></title>
-  <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css">
+  <title><?= e($pageTitle ?? 'FIGHT CLUB') ?></title>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="<?= e($ogTitle) ?>">
+  <meta property="og:description" content="<?= e($ogDescription) ?>">
+  <meta property="og:image" content="<?= e($ogImage) ?>">
+  <meta property="og:url" content="<?= e($ogUrl) ?>">
+  <meta property="og:type" content="<?= e($ogType) ?>">
+  <meta property="og:site_name" content="FIGHT CLUB">
+  <meta property="og:locale" content="ru_RU">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<?= e($ogTitle) ?>">
+  <meta name="twitter:description" content="<?= e($ogDescription) ?>">
+  <meta name="twitter:image" content="<?= e($ogImage) ?>">
+
+  ...
 </head>
 <body>
 <header class="site-header">

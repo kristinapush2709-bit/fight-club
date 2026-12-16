@@ -1,6 +1,12 @@
 <?php
 require_once __DIR__ . '/includes/functions.php';
 $pageTitle = 'Главная';
+$pageDescription = 'Тренировки для новичков и продолжающих. Онлайн-запись на пробное занятие за 30 секунд. Группы до 12 человек.';
+$ogTitle = 'FIGHT CLUB — клуб единоборств';
+$ogDescription = 'Бокс, ММА, кикбоксинг, муай-тай. Запись на пробное онлайн за 30 секунд.';
+$ogImage = BASE_URL . '/assets/img/og-home.jpg';
+$ogUrl = BASE_URL . '/';
+$ogType = 'website';
 $programs = db()->query("SELECT * FROM programs ORDER BY id LIMIT 4")->fetchAll();
 require __DIR__ . '/includes/header.php';
 ?>

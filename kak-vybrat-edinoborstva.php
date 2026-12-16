@@ -3,7 +3,11 @@ require_once __DIR__ . '/includes/functions.php';
 
 $pageTitle = 'Как выбрать направление единоборств новичку: пошаговая инструкция';
 $pageDescription = 'Как выбрать единоборства новичку: сравнение бокса, ММА, кикбоксинга и муай-тай, советы по экипировке и первому занятию. Запишитесь на пробное онлайн.';
-
+$ogTitle = 'Как выбрать направление единоборств новичку';
+$ogDescription = 'Сравнение бокса, ММА, кикбоксинга и муай-тай. Советы по экипировке и первому занятию.';
+$ogImage = BASE_URL . '/assets/img/og-article-choice.jpg';
+$ogUrl = BASE_URL . '/kak-vybrat-edinoborstva.php';
+$ogType = 'article';
 require __DIR__ . '/includes/header.php';
 ?>
 
