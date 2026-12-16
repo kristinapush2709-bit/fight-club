@@ -1,0 +1,11 @@
+<?php
+require_once __DIR__ . '/../includes/functions.php'; require_admin();
+$pageTitle='Тренеры'; $error='';
+if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();$name=trim($_POST['name']??'');$bio=trim($_POST['bio']??'');$exp=max(0,(int)($_POST['experience']??0));$pid=(int)($_POST['program_id']??0);
+if($name==='')$error='Укажите имя тренера.';else{$s=db()->prepare("INSERT INTO trainers(name,bio,experience,program_id) VALUES(?,?,?,?)");$s->execute([$name,$bio,$exp,$pid?:null]);set_flash('success','Тренер добавлен.');redirect('/admin/trainers.php');}}
+$programs=db()->query("SELECT * FROM programs")->fetchAll();$rows=db()->query("SELECT t.*,p.name AS program_name FROM trainers t LEFT JOIN programs p ON p.id=t.program_id ORDER BY t.name")->fetchAll();
+require __DIR__ . '/../includes/header.php';
+?>
+<section class="page-hero"><div class="container"><h1 class="page-title">Тренеры</h1><a class="text-link" href="index.php">← В панель управления</a></div></section>
+<section class="section"><div class="container"><div class="form-card" style="max-width:none;margin:0 0 30px"><h3>Добавить тренера</h3><?php if($error): ?><div class="alert error"><?= e($error) ?></div><?php endif; ?><form method="post"><input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><div class="grid two"><div class="form-group"><label>ФИО</label><input class="form-control" name="name" required></div><div class="form-group"><label>Опыт работы, лет</label><input class="form-control" type="number" name="experience" min="0" value="1"></div><div class="form-group"><label>Специализация</label><select class="form-control" name="program_id"><option value="0">Не указана</option><?php foreach($programs as $p): ?><option value="<?= (int)$p['id'] ?>"><?= e($p['name']) ?></option><?php endforeach; ?></select></div><div class="form-group"><label>Краткая биография</label><textarea class="form-control" name="bio"></textarea></div></div><button class="btn">Добавить тренера</button></form></div><div class="grid"><?php foreach($rows as $t): ?><article class="card"><div class="card-body"><span class="tag"><?= e($t['program_name']??'Тренер клуба') ?></span><h3><?= e($t['name']) ?></h3><p><?= e($t['bio']) ?></p><p class="small">Опыт: <?= (int)$t['experience'] ?> лет</p></div></article><?php endforeach; ?></div></div></section>
+<?php require __DIR__ . '/../includes/footer.php'; ?>
