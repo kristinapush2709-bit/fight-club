@@ -1,31 +1,26 @@
 <?php
-$ogTitle = $ogTitle ?? ($pageTitle ?? 'FIGHT CLUB — клуб единоборств');
-$ogDescription = $ogDescription ?? ($pageDescription ?? 'Бокс, ММА, кикбоксинг, муай-тай. Онлайн-запись на пробное занятие за 30 секунд.');
-$ogImage = $ogImage ?? (BASE_URL . '/assets/img/og-default.jpg');
-$ogUrl = $ogUrl ?? (BASE_URL . ($_SERVER['REQUEST_URI'] ?? '/'));
-$ogType = $ogType ?? 'website';
+require_once __DIR__ . '/functions.php';
+$flash = $_SESSION['flash'] ?? null;
+unset($_SESSION['flash']);
 ?>
+<!DOCTYPE html>
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($pageTitle ?? 'FIGHT CLUB') ?></title>
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="<?= e($ogTitle) ?>">
-  <meta property="og:description" content="<?= e($ogDescription) ?>">
-  <meta property="og:image" content="<?= e($ogImage) ?>">
-  <meta property="og:url" content="<?= e($ogUrl) ?>">
-  <meta property="og:type" content="<?= e($ogType) ?>">
-  <meta property="og:site_name" content="FIGHT CLUB">
-  <meta property="og:locale" content="ru_RU">
+  <!-- Шрифты без блокировки рендера -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;600&display=swap"
+        media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;600&display=swap">
+  </noscript>
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="<?= e($ogTitle) ?>">
-  <meta name="twitter:description" content="<?= e($ogDescription) ?>">
-  <meta name="twitter:image" content="<?= e($ogImage) ?>">
-
-  ...
+  <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css">
 </head>
 <body>
 <header class="site-header">

@@ -3,11 +3,7 @@ require_once __DIR__ . '/includes/functions.php';
 
 $pageTitle = 'Как выбрать направление единоборств новичку: пошаговая инструкция';
 $pageDescription = 'Как выбрать единоборства новичку: сравнение бокса, ММА, кикбоксинга и муай-тай, советы по экипировке и первому занятию. Запишитесь на пробное онлайн.';
-$ogTitle = 'Как выбрать направление единоборств новичку';
-$ogDescription = 'Сравнение бокса, ММА, кикбоксинга и муай-тай. Советы по экипировке и первому занятию.';
-$ogImage = BASE_URL . '/assets/img/og-article-choice.jpg';
-$ogUrl = BASE_URL . '/kak-vybrat-edinoborstva.php';
-$ogType = 'article';
+
 require __DIR__ . '/includes/header.php';
 ?>
 
@@ -48,10 +44,30 @@ require __DIR__ . '/includes/header.php';
             </tr>
           </thead>
           <tbody>
-            <tr><td>Бокс</td><td>Новички, самооборона</td><td>Работа руками, движение</td><td>Средняя</td></tr>
-            <tr><td>ММА</td><td>Комплексное развитие</td><td>Удары и борьба</td><td>Высокая</td></tr>
-            <tr><td>Кикбоксинг</td><td>Удары ногами и руками</td><td>Разнообразие техники</td><td>Средняя/высокая</td></tr>
-            <tr><td>Муай-тай</td><td>Продвинутые</td><td>Колени, локти, клинч</td><td>Высокая</td></tr>
+            <tr>
+              <td data-label="Направление">Бокс</td>
+              <td data-label="Для кого">Новички, самооборона</td>
+              <td data-label="Особенности">Работа руками, движение</td>
+              <td data-label="Нагрузка">Средняя</td>
+            </tr>
+            <tr>
+              <td data-label="Направление">ММА</td>
+              <td data-label="Для кого">Комплексное развитие</td>
+              <td data-label="Особенности">Удары и борьба</td>
+              <td data-label="Нагрузка">Высокая</td>
+            </tr>
+            <tr>
+              <td data-label="Направление">Кикбоксинг</td>
+              <td data-label="Для кого">Удары ногами и руками</td>
+              <td data-label="Особенности">Разнообразие техники</td>
+              <td data-label="Нагрузка">Средняя/высокая</td>
+            </tr>
+            <tr>
+              <td data-label="Направление">Муай-тай</td>
+              <td data-label="Для кого">Продвинутые</td>
+              <td data-label="Особенности">Колени, локти, клинч</td>
+              <td data-label="Нагрузка">Высокая</td>
+            </tr>
           </tbody>
         </table>
       </div>
